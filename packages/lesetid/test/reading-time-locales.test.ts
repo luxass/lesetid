@@ -26,9 +26,12 @@ describe("reading time locales", () => {
     });
   });
 
-  it.each([undefined, "it-IT", "da_DK", ""])("keeps the default label for locale %j", (locale) => {
-    expect(estimate("Hello", { locale, wordsPerMinute: 0.001 }).text).toBe("1000 min read");
-  });
+  it.each([undefined, "it-IT", "und-DK", "da_DK", ""])(
+    "keeps the default label for locale %j",
+    (locale) => {
+      expect(estimate("Hello", { locale, wordsPerMinute: 0.001 }).text).toBe("1000 min read");
+    },
+  );
 
   it("localizes the zero-minute label for empty text", () => {
     expect(estimate("", { locale: "fr-CA" }).text).toBe("0 min de lecture");

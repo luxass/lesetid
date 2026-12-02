@@ -10,10 +10,15 @@ const readingTimeLabels = new Map<string, (minutes: string) => string>([
   ["fr", (minutes) => `${minutes} min de lecture`],
   ["nb", norwegianReadingTimeLabel],
   ["nn", norwegianReadingTimeLabel],
+  ["no", norwegianReadingTimeLabel],
   ["sv", (minutes) => `${minutes} min lästid`],
 ]);
 
-function parseReadingTimeLocale(locale: string): Intl.Locale | undefined {
+function parseReadingTimeLocale(locale?: string): Intl.Locale | undefined {
+  if (locale === undefined) {
+    return undefined;
+  }
+
   try {
     return new Intl.Locale(locale);
   } catch (error) {
@@ -26,14 +31,13 @@ function parseReadingTimeLocale(locale: string): Intl.Locale | undefined {
 
 /** Formats the reading time label, with an English fallback for unsupported locales. */
 export function formatLocalizedReadingTime(minutes: number, locale?: string): string {
-  const readingTimeLocale = locale === undefined ? undefined : parseReadingTimeLocale(locale);
-  if (readingTimeLocale !== undefined) {
-    const { language } = readingTimeLocale;
-    const formatLabel = readingTimeLabels.get(language === "no" ? "nb" : language);
-    if (formatLabel !== undefined) {
-      return formatLabel(new Intl.NumberFormat(readingTimeLocale.toString()).format(minutes));
-    }
+  const readingTimeLocale = parseReadingTimeLocale(locale);
+  const language = readingTimeLocale?.language;
+  const formatLabel = language === undefined ? undefined : readingTimeLabels.get(language);
+
+  if (readingTimeLocale === undefined || formatLabel === undefined) {
+    return englishReadingTimeLabel(String(minutes));
   }
 
-  return englishReadingTimeLabel(String(minutes));
+  return formatLabel(new Intl.NumberFormat(readingTimeLocale).format(minutes));
 }
