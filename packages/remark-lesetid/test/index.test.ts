@@ -36,3 +36,12 @@ it("should estimate reading time with custom options", async () => {
   expect(minutes).toBe(2);
   expect(time).toBe(120000);
 });
+
+it("stores the localized reading time label", async () => {
+  const { data } = await runRemark("Hello world!", {
+    dataKey: "estimation",
+    formatReadingTime: ({ minutes }) => `${minutes} min de lecture`,
+  });
+
+  expect(data.estimation?.text).toBe("1 min de lecture");
+});

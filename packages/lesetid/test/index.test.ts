@@ -5,6 +5,41 @@ import { count, estimate } from "../src";
 import { CJK_CHARACTERS } from "./shared";
 
 describe("estimate", () => {
+  it("keeps the default English reading time label", () => {
+    expect(estimate().text).toBe("0 min read");
+    expect(estimate("Hello world!").text).toBe("1 min read");
+  });
+
+  it("formats the label without changing the numeric estimate", () => {
+    const result = estimate("Hello world!", {
+      wordsPerMinute: 1,
+      formatReadingTime(estimation) {
+        expect(estimation).toEqual({ minutes: 2, time: 120000, words: 2, chars: 0 });
+        return `${estimation.minutes} min de lecture`;
+      },
+    });
+
+    expect(result).toEqual({
+      minutes: 2,
+      time: 120000,
+      words: 2,
+      chars: 0,
+      text: "2 min de lecture",
+    });
+  });
+
+  it.each([undefined, "", " "])("formats the zero-minute estimate for %j", (text) => {
+    const result = estimate(text, {
+      formatReadingTime: ({ minutes }) => `${minutes} min de lecture`,
+    });
+
+    expect(result).toEqual({ minutes: 0, time: 0, words: 0, chars: 0, text: "0 min de lecture" });
+  });
+
+  it("keeps an empty label from the formatter", () => {
+    expect(estimate("Hello world!", { formatReadingTime: () => "" }).text).toBe("");
+  });
+
   describe("should handle small texts", () => {
     it("one word texts", () => {
       const volapyk = createVolapyk({

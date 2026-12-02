@@ -72,22 +72,16 @@ function isPunctuationOrWord(char: string = "", isWordFn: WordFN): boolean {
  * @returns {Estimation} the estimation result.
  */
 export function estimate(text?: string, options: Options = DEFAULT_OPTIONS): Estimation {
-  if (!text) {
-    return { minutes: 0, time: 0, words: 0, chars: 0, text: "0 min read" };
-  }
   const { words, chars } = count(text);
-  const { wordsPerMinute = 200, charsPerMinute = 500 } = options;
-  const charMinutes = chars / charsPerMinute;
-  const wordMinutes = words / wordsPerMinute;
-  const totalMinutes = charMinutes + wordMinutes;
+  const { wordsPerMinute = 200, charsPerMinute = 500, formatReadingTime } = options;
+  const totalMinutes =
+    (text?.length ?? 0) === 0 ? 0 : chars / charsPerMinute + words / wordsPerMinute;
   const time = Math.round(totalMinutes * 60 * 1000);
-  const displayed = Math.ceil(Number.parseFloat(totalMinutes.toFixed(2)));
+  const minutes = Math.ceil(Number(totalMinutes.toFixed(2)));
+  const estimation = { minutes, time, words, chars };
 
   return {
-    minutes: displayed,
-    time,
-    words,
-    chars,
-    text: `${displayed} min read`,
+    ...estimation,
+    text: formatReadingTime?.(estimation) ?? `${minutes} min read`,
   };
 }
