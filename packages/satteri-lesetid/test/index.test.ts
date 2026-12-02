@@ -39,6 +39,14 @@ it("stores the localized reading time label", async () => {
   expect(data.estimation?.text).toBe("1 min de lecture");
 });
 
+it("uses the requested built-in reading time locale", async () => {
+  const { data } = await markdownToHtml("Hej världen!", {
+    mdastPlugins: [satteriLesetid({ locale: "sv-SE" })],
+  });
+
+  expect(data.estimation?.text).toBe("1 min lästid");
+});
+
 it("sets a custom data key", async () => {
   const { data } = await markdownToHtml(words, {
     mdastPlugins: [satteriLesetid({ dataKey: "readingTime" })],

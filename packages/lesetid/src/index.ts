@@ -1,3 +1,4 @@
+import { formatLocalizedReadingTime } from "./reading-time-locales";
 import type { CountResult, Estimation, Options, WordFN } from "./types";
 import { CJK_CODE_RANGES, isAnsi, isCJK, isPunctuation, PUNCTATION_CODE_RANGES } from "./utils";
 
@@ -73,7 +74,7 @@ function isPunctuationOrWord(char: string = "", isWordFn: WordFN): boolean {
  */
 export function estimate(text?: string, options: Options = DEFAULT_OPTIONS): Estimation {
   const { words, chars } = count(text);
-  const { wordsPerMinute = 200, charsPerMinute = 500, formatReadingTime } = options;
+  const { wordsPerMinute = 200, charsPerMinute = 500, formatReadingTime, locale } = options;
   const totalMinutes =
     (text?.length ?? 0) === 0 ? 0 : chars / charsPerMinute + words / wordsPerMinute;
   const time = Math.round(totalMinutes * 60 * 1000);
@@ -82,6 +83,6 @@ export function estimate(text?: string, options: Options = DEFAULT_OPTIONS): Est
 
   return {
     ...estimation,
-    text: formatReadingTime?.(estimation) ?? `${minutes} min read`,
+    text: formatReadingTime?.(estimation) ?? formatLocalizedReadingTime(minutes, locale),
   };
 }
