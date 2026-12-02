@@ -31,8 +31,8 @@ catalogs:
     "@types/node": 26.6.7
 
   testing:
-    vitest: 5.1.0
-    "@vitest/coverage-v8": 5.1.0
+    vitest: 5.1.2
+    "@vitest/coverage-v8": 5.1.2
 
   monorepo:
     "@changesets/changelog-github": 1.0.1
