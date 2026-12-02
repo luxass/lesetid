@@ -82,6 +82,33 @@ The example adds 23 seconds for two images to 600 milliseconds for two words. Im
 
 The core package does not look for images in the text. If you use the Remark or Sätteri plugin, pass `includeImages: true` to count Markdown images automatically.
 
+### See the time for text and images
+
+Pass `includeBreakdown: true` to see how much time comes from text and images. Both times are in milliseconds. If you omit the option, the result has no `breakdown` field.
+
+```ts
+estimate("Hello world!", { imageCount: 2, includeBreakdown: true }).breakdown;
+// { textTime: 600, imageTime: 23000, imageCount: 2 }
+```
+
+The Remark and Sätteri plugins accept this option too. A custom `formatReadingTime` function can read the breakdown when you request it.
+
+### Estimate reading time from HTML
+
+Import `estimateHtml` from `lesetid/html` when you have an HTML string. It parses the markup and counts `<img>` elements, including the image inside a `<picture>`. A `<source>` does not count as another image. The parser does not fetch files, run scripts, or apply CSS.
+
+```ts
+import { estimateHtml } from "lesetid/html";
+
+const result = estimateHtml('<p>Hello world!</p><img src="photo.jpg" alt="A lake">', {
+  includeBreakdown: true,
+});
+// result.time: 12600
+// result.breakdown: { textTime: 600, imageTime: 12000, imageCount: 1 }
+```
+
+Pass `includeImages: false` to count only the text. Image alt text does not count as article text. The adapter skips scripts, styles, templates, frames, and elements with the HTML `hidden` or `inert` attribute. It does not infer whether CSS hides an element. The plain-text `estimate()` function still does not parse markup.
+
 ## 🙌 Acknowledgements
 
 I would like to thank [ngryman](https://github.com/ngryman) for his work on [reading-time](https://github.com/ngryman/reading-time) which inspired me to create this package.

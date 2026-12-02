@@ -39,6 +39,10 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
     },
+    "./html": {
+      "import": "./dist/html.mjs",
+      "require": "./dist/html.cjs"
+    },
     "./stream": {
       "import": "./dist/stream.mjs",
       "require": "./dist/stream.cjs"
@@ -58,6 +62,9 @@
     "lint:fix": "oxlint -c ../../oxlint.config.ts --fix .",
     "fmt": "oxfmt -c ../../oxfmt.config.ts .",
     "fmt:check": "oxfmt -c ../../oxfmt.config.ts --check ."
+  },
+  "dependencies": {
+    "parse5": "catalog:lesetid"
   },
   "devDependencies": {
     "@lesetid/tsconfig": "workspace:*",
