@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Images in an SVG panel</title>
+  </head>
+  <body>
+    <h1>Two kinds of image</h1>
+    <svg xmlns="http://www.w3.org/2000/svg" width="440" height="220" viewBox="0 0 440 220">
+      <title>Side by side sunrise and lake</title>
+      <image href="sunrise-ridge.svg" x="0" y="0" width="220" height="220" />
+      <foreignObject x="220" y="0" width="220" height="220">
+        <div xmlns="http://www.w3.org/1999/xhtml">
+          <img src="quiet-lake.svg" width="220" alt="Quiet lake in an HTML panel" />
+        </div>
+      </foreignObject>
+    </svg>
+  </body>
+</html>

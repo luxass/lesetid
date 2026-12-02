@@ -78,23 +78,58 @@ it("does not evaluate inline CSS", () => {
   );
 });
 
-it("adds 33 seconds for the three visible images in the Moon notes HTML fixture", async () => {
-  const fixture = new URL(
-    "../../../test/fixtures/image-reading-time/moon-notes.html",
-    import.meta.url,
-  );
-  const markup = await readFile(fixture, "utf8");
-  const estimateWithImages = estimateHtml(markup, { includeBreakdown: true });
-  const textOnly = estimateHtml(markup, { includeImages: false, includeBreakdown: true });
-
-  expect(estimateWithImages.breakdown).toEqual({
-    textTime: textOnly.time,
-    imageTime: 33_000,
+it.each([
+  {
+    file: "moon-notes.html",
+    text: "Two views of the Moon Earthrise by Bill Anders / NASA. Full Moon by Gregory H. Revera. Here is the TypeScript example. See the image credits and licenses.",
     imageCount: 3,
+    imageTime: 33_000,
+  },
+  {
+    file: "contact-sheet.html",
+    text: "Image credits and licenses",
+    imageCount: 11,
+    imageTime: 78_000,
+  },
+  {
+    file: "image-markup-guide.html",
+    text: 'Reading HTML These are examples, not images: <img src="quiet-lake.svg"> End of example.',
+    imageCount: 0,
+    imageTime: 0,
+  },
+  {
+    file: "mixed-image-namespaces.html",
+    text: "Two kinds of image",
+    imageCount: 1,
+    imageTime: 12_000,
+  },
+  {
+    file: "japanese-field-notes.html",
+    text: "月 夜空 満月 画像出典",
+    imageCount: 1,
+    imageTime: 12_000,
+  },
+])("estimates the text and adds $imageTime ms of image time for $file", async (fixture) => {
+  const url = new URL(`../../../test/fixtures/image-reading-time/${fixture.file}`, import.meta.url);
+  const markup = await readFile(url, "utf8");
+  const textOnly = estimate(fixture.text);
+  const enabled = estimateHtml(markup, { includeBreakdown: true });
+  const disabled = estimateHtml(markup, { includeImages: false, includeBreakdown: true });
+
+  expect(enabled).toMatchObject({
+    time: textOnly.time + fixture.imageTime,
+    words: textOnly.words,
+    chars: textOnly.chars,
+    breakdown: {
+      textTime: textOnly.time,
+      imageTime: fixture.imageTime,
+      imageCount: fixture.imageCount,
+    },
   });
-  expect(estimateWithImages.time).toBe(textOnly.time + 33_000);
-  expect(estimateWithImages.words).toBe(textOnly.words);
-  expect(estimateWithImages.chars).toBe(textOnly.chars);
+  expect(disabled).toEqual({
+    ...textOnly,
+    breakdown: { textTime: textOnly.time, imageTime: 0, imageCount: 0 },
+  });
 });
 
 it("forwards the breakdown option with the extracted text and image counts", () => {
