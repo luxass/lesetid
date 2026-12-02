@@ -52,22 +52,26 @@ it("adds time for inline and resolved reference images without changing the text
   expect(enabled.data.estimation?.chars).toBe(defaults.data.estimation?.chars);
 });
 
-it("renders both trail notes fixture images and adds 23 seconds", async () => {
-  const fixture = new URL(
-    "../../../test/fixtures/image-reading-time/trail-notes.md",
-    import.meta.url,
-  );
+it.each([
+  { file: "trail-notes.md", imageTime: 23_000, assets: ["sunrise-ridge.svg", "quiet-lake.svg"] },
+  {
+    file: "moon-notes.md",
+    imageTime: 33_000,
+    assets: ["earthrise.jpg", "full-moon.jpg", "estimate-example.svg"],
+  },
+])("renders the images in $file and adds $imageTime ms", async ({ file, imageTime, assets }) => {
+  const fixture = new URL(`../../../test/fixtures/image-reading-time/${file}`, import.meta.url);
   const markdown = await readFile(fixture, "utf8");
   const { data: baseline } = await markdownToHtml(markdown, { mdastPlugins: [satteriLesetid()] });
   const { data, html } = await markdownToHtml(markdown, {
     mdastPlugins: [satteriLesetid({ includeImages: true })],
   });
 
-  for (const asset of ["./sunrise-ridge.svg", "./quiet-lake.svg"]) {
-    expect(html).toContain(`<img src="${asset}"`);
+  for (const asset of assets) {
+    expect(html).toContain(`<img src="./${asset}"`);
     await access(new URL(asset, fixture));
   }
-  expect(data.estimation?.time).toBe(baseline.estimation!.time + 23_000);
+  expect(data.estimation?.time).toBe(baseline.estimation!.time + imageTime);
 });
 
 it("counts Markdown images in MDX but not JSX image elements", async () => {

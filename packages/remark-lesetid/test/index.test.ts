@@ -79,16 +79,16 @@ it("adds time for Markdown image occurrences only when opted in", async () => {
   });
 });
 
-it("adds 23 seconds for the two images in the trail notes fixture", async () => {
-  const fixture = new URL(
-    "../../../test/fixtures/image-reading-time/trail-notes.md",
-    import.meta.url,
-  );
+it.each([
+  { file: "trail-notes.md", imageTime: 23_000 },
+  { file: "moon-notes.md", imageTime: 33_000 },
+])("adds $imageTime ms of image time for $file", async ({ file, imageTime }) => {
+  const fixture = new URL(`../../../test/fixtures/image-reading-time/${file}`, import.meta.url);
   const markdown = await readFile(fixture, "utf8");
   const { data: baseline } = await runRemark(markdown, {});
   const { data: enabled } = await runRemark(markdown, { includeImages: true });
 
-  expect(enabled.estimation?.time).toBe(baseline.estimation!.time + 23_000);
+  expect(enabled.estimation?.time).toBe(baseline.estimation!.time + imageTime);
 });
 
 it("includes image time in the Remark Astro frontmatter", async () => {
