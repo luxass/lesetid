@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { expect, expectTypeOf, it } from "vitest";
 
 import type { Estimation, EstimationWithBreakdown } from "../src";
-import { estimate } from "../src";
+import { estimate, isAnsi } from "../src";
 import type { HtmlEstimationOptions } from "../src/html";
 import { estimateHtml } from "../src/html";
 
@@ -30,6 +30,33 @@ it("counts real HTML images including picture fallbacks without counting alt tex
   expect(estimateHtml(markup)).toEqual(estimate("Hello world!", { imageCount: 2 }));
   expect(estimateHtml(markup, { includeImages: false })).toEqual(estimate("Hello world!"));
   expect(estimateHtml("<img>").time).toBe(12_000);
+});
+
+it.each([
+  { includeImages: true, imageCount: 1, imageTime: 12_000 },
+  { includeImages: false, imageCount: 0, imageTime: 0 },
+])(
+  "keeps words apart across an inline image with includeImages: $includeImages",
+  ({ includeImages, imageCount, imageTime }) => {
+    const result = estimateHtml('<p>one<img src="photo.jpg" alt="image description">two</p>', {
+      includeImages,
+      includeBreakdown: true,
+    });
+
+    expect(result).toMatchObject({
+      words: 2,
+      time: 600 + imageTime,
+      breakdown: { textTime: 600, imageTime, imageCount },
+    });
+  },
+);
+
+it("uses the custom isWord predicate on text extracted from HTML", () => {
+  const result = estimateHtml("<p>one—<em>two</em></p>", {
+    isWord: (char) => char === "—" || isAnsi(char),
+  });
+
+  expect(result).toMatchObject({ words: 2, time: 600 });
 });
 
 it("ignores image-like text in comments, attributes, and SVG images", () => {

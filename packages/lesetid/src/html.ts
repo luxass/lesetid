@@ -91,8 +91,12 @@ function collectHtmlReadingContent(markup: string, includeImages: boolean) {
         continue;
       }
 
-      if (includeImages && isHtml && node.tagName === "img") {
-        imageCount++;
+      if (isHtml && node.tagName === "img") {
+        // Keep adjacent words separate even when images add no viewing time.
+        textParts.push(" ");
+        if (includeImages) {
+          imageCount++;
+        }
       }
       if (isHtml && htmlWordBoundaryElements.has(node.tagName)) {
         textParts.push(" ");

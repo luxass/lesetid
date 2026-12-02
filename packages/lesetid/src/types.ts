@@ -24,7 +24,7 @@ export interface Options {
   includeBreakdown?: boolean;
 
   /**
-   * A function that determines if a character is a word.
+   * Returns true for characters that separate words. Defaults to spaces, tabs, LF, and CR.
    */
   isWord?: WordFN;
 

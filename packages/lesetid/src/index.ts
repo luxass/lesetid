@@ -93,7 +93,7 @@ export function estimate(
 ): EstimationWithBreakdown;
 export function estimate(text?: string, options?: Options): Estimation;
 export function estimate(text?: string, options: Options = DEFAULT_OPTIONS): Estimation {
-  const { words, chars } = count(text);
+  const { words, chars } = count(text, options);
   const {
     wordsPerMinute = 200,
     charsPerMinute = 500,
