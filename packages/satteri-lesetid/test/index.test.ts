@@ -29,6 +29,16 @@ it("passes the lesetid options to estimate", async () => {
   expect(data.estimation?.minutes).toBeGreaterThan(estimate(words).minutes);
 });
 
+it("stores the localized reading time label", async () => {
+  const { data } = await markdownToHtml("Hello world!", {
+    mdastPlugins: [
+      satteriLesetid({ formatReadingTime: ({ minutes }) => `${minutes} min de lecture` }),
+    ],
+  });
+
+  expect(data.estimation?.text).toBe("1 min de lecture");
+});
+
 it("sets a custom data key", async () => {
   const { data } = await markdownToHtml(words, {
     mdastPlugins: [satteriLesetid({ dataKey: "readingTime" })],

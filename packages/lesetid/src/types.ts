@@ -15,6 +15,12 @@ export interface Options {
    * A function that determines if a character is a word.
    */
   isWord?: WordFN;
+
+  /**
+   * Formats the reading time label from the numeric estimate, even for empty text.
+   * @default "<minutes> min read"
+   */
+  formatReadingTime?: (estimation: Readonly<Omit<Estimation, "text">>) => string;
 }
 
 export interface CountResult {
