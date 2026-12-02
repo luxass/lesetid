@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 import { remark } from "remark";
 import { expect, it } from "vitest";
 import { createVolapyk } from "volapyk";
@@ -75,6 +77,18 @@ it("adds time for Markdown image occurrences only when opted in", async () => {
     chars: defaults.estimation!.chars,
     time: defaults.estimation!.time + 50000,
   });
+});
+
+it("adds 23 seconds for the two images in the trail notes fixture", async () => {
+  const fixture = new URL(
+    "../../../test/fixtures/image-reading-time/trail-notes.md",
+    import.meta.url,
+  );
+  const markdown = await readFile(fixture, "utf8");
+  const { data: baseline } = await runRemark(markdown, {});
+  const { data: enabled } = await runRemark(markdown, { includeImages: true });
+
+  expect(enabled.estimation?.time).toBe(baseline.estimation!.time + 23_000);
 });
 
 it("includes image time in the Remark Astro frontmatter", async () => {

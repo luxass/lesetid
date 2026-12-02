@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <title>Sunrise Ridge</title>
+  <rect width="480" height="270" fill="#ffdfb4"/>
+  <circle cx="322" cy="99" r="47" fill="#f58a46"/>
+  <path d="M0 224 130 87l87 104 73-64 190 96v47H0Z" fill="#65536d"/>
+  <path d="m94 126 36-39 33 39-30-10Z" fill="#fff4e8"/>
+  <path d="M0 234c98-25 164-12 248 8s157 17 232-8v36H0Z" fill="#36384f"/>
+</svg>

@@ -1,3 +1,5 @@
+import { access, readFile } from "node:fs/promises";
+
 import { estimate } from "lesetid";
 import { markdownToHtml, mdxToJs } from "satteri";
 import { expect, it } from "vitest";
@@ -48,6 +50,24 @@ it("adds time for inline and resolved reference images without changing the text
   expect(enabled.data.estimation?.time).toBe(defaults.data.estimation!.time + 42_000);
   expect(enabled.data.estimation?.words).toBe(defaults.data.estimation?.words);
   expect(enabled.data.estimation?.chars).toBe(defaults.data.estimation?.chars);
+});
+
+it("renders both trail notes fixture images and adds 23 seconds", async () => {
+  const fixture = new URL(
+    "../../../test/fixtures/image-reading-time/trail-notes.md",
+    import.meta.url,
+  );
+  const markdown = await readFile(fixture, "utf8");
+  const { data: baseline } = await markdownToHtml(markdown, { mdastPlugins: [satteriLesetid()] });
+  const { data, html } = await markdownToHtml(markdown, {
+    mdastPlugins: [satteriLesetid({ includeImages: true })],
+  });
+
+  for (const asset of ["./sunrise-ridge.svg", "./quiet-lake.svg"]) {
+    expect(html).toContain(`<img src="${asset}"`);
+    await access(new URL(asset, fixture));
+  }
+  expect(data.estimation?.time).toBe(baseline.estimation!.time + 23_000);
 });
 
 it("counts Markdown images in MDX but not JSX image elements", async () => {
