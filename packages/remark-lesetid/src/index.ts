@@ -1,26 +1,22 @@
-import type { Estimation, Options as LesetidOptions } from "lesetid";
-import { estimate } from "lesetid";
+import type { Estimation } from "lesetid";
 import type { Root } from "mdast";
 import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 
+import type { RemarkReadingTimeOptions } from "./remark-reading-time";
+import { estimateRemarkReadingTime } from "./remark-reading-time";
+
 export type { Estimation };
 
-export interface Options extends LesetidOptions {
+export interface Options extends RemarkReadingTimeOptions {
   dataKey?: string;
 }
 
 const remarkLesetid: Plugin<Options[], Root> = (options) => {
-  if (!options) {
-    options = {
-      dataKey: "estimation",
-    };
-  }
-  if (!options.dataKey) {
+  const { dataKey = "estimation", ...estimateOptions } = options ?? {};
+  if (dataKey === "") {
     throw new Error("Missing dataKey");
   }
-
-  const { dataKey, ...rest } = options;
 
   return (tree, file) => {
     let textOnPage = "";
@@ -28,7 +24,7 @@ const remarkLesetid: Plugin<Options[], Root> = (options) => {
       textOnPage += node.value;
     });
 
-    const estimation = estimate(textOnPage, rest);
+    const estimation = estimateRemarkReadingTime(tree, textOnPage, estimateOptions);
     // if matter is defined in data, the frontmatter
     // parser is vfile-matter.
     if ("matter" in file.data && file.data.matter) {

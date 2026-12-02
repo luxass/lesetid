@@ -1,3 +1,4 @@
+import { estimateImageReadingSeconds } from "./image-reading-time";
 import { formatLocalizedReadingTime } from "./reading-time-locales";
 import type { CountResult, Estimation, Options, WordFN } from "./types";
 import { CJK_CODE_RANGES, isAnsi, isCJK, isPunctuation, PUNCTATION_CODE_RANGES } from "./utils";
@@ -66,7 +67,7 @@ function isPunctuationOrWord(char: string = "", isWordFn: WordFN): boolean {
 }
 
 /**
- * Estimate a text's reading time.
+ * Estimate reading time for text and an optional number of images.
  *
  * @param {string} text - the text to estimate.
  * @param {Options} [options] - the options to use.
@@ -74,9 +75,16 @@ function isPunctuationOrWord(char: string = "", isWordFn: WordFN): boolean {
  */
 export function estimate(text?: string, options: Options = DEFAULT_OPTIONS): Estimation {
   const { words, chars } = count(text);
-  const { wordsPerMinute = 200, charsPerMinute = 500, formatReadingTime, locale } = options;
-  const totalMinutes =
+  const {
+    wordsPerMinute = 200,
+    charsPerMinute = 500,
+    formatReadingTime,
+    locale,
+    imageCount = 0,
+  } = options;
+  const textMinutes =
     (text?.length ?? 0) === 0 ? 0 : chars / charsPerMinute + words / wordsPerMinute;
+  const totalMinutes = textMinutes + estimateImageReadingSeconds(imageCount) / 60;
   const time = Math.round(totalMinutes * 60 * 1000);
   const minutes = Math.ceil(Number(totalMinutes.toFixed(2)));
   const estimation = { minutes, time, words, chars };

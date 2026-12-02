@@ -68,7 +68,19 @@ const { text } = estimate("Bonjour tout le monde !", {
 // text: "1 min de lecture"
 ```
 
-Both options also apply to empty input. The Remark and Sätteri plugins accept both options. If you configure the main `remark-lesetid` entry point, also pass `dataKey: "estimation"`. The stream returns only counts, so it does not format a label.
+Both options also apply to empty input. The Remark and Sätteri plugins accept both options. The stream returns only counts, so it does not format a label.
+
+### Include image viewing time
+
+Pass `imageCount` if you know how many images the reader will see. The first image adds 12 seconds, the second adds 11, and so on. The tenth image and every image after it add 3 seconds each.
+
+```ts
+estimate("Hello world!", { imageCount: 2 }).time; // 23_600 ms
+```
+
+The example adds 23 seconds for two images to 600 milliseconds for two words. Images affect the time and its label, but not the word or character count. With no text, the estimate can still include image time. Omit `imageCount` or set it to zero for a text-only estimate. Use a non-negative safe integer for `imageCount`.
+
+The core package does not look for images in the text. If you use the Remark or Sätteri plugin, pass `includeImages: true` to count Markdown images automatically.
 
 ## 🙌 Acknowledgements
 

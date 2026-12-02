@@ -47,9 +47,12 @@ If you use the remark pipeline through `unified()` from `@astrojs/markdown-remar
 
 `satteriLesetid()` accepts the [lesetid options](https://github.com/luxass/lesetid/tree/main/packages/lesetid), such as `wordsPerMinute` and `charsPerMinute`, and:
 
-| Option    | Default        | Description                                                                  |
-| --------- | -------------- | ---------------------------------------------------------------------------- |
-| `dataKey` | `"estimation"` | The key that receives the estimation, in the Astro frontmatter or in `data`. |
+| Option          | Default        | Description                                                                  |
+| --------------- | -------------- | ---------------------------------------------------------------------------- |
+| `dataKey`       | `"estimation"` | The key that receives the estimation, in the Astro frontmatter or in `data`. |
+| `includeImages` | `false`        | Add viewing time for Markdown images, including image references.            |
+
+Use `satteriLesetid({ includeImages: true })` to count every Markdown image occurrence, including repeated uses of the same image. Raw HTML and JSX images do not count as images. The plugin extracts text as before.
 
 ## 📄 License
 

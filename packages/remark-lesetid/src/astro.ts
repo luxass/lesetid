@@ -1,15 +1,17 @@
-import type { Estimation, Options } from "lesetid";
-import { estimate } from "lesetid";
+import type { Estimation } from "lesetid";
 import type { Root } from "mdast";
 import { toString } from "mdast-util-to-string";
 import type { Plugin } from "unified";
 
-export type { Estimation, Options };
+import type { RemarkReadingTimeOptions } from "./remark-reading-time";
+import { estimateRemarkReadingTime } from "./remark-reading-time";
 
-const remarkLesetid: Plugin<Options[], Root> = (options) => {
+export type { Estimation, RemarkReadingTimeOptions as Options };
+
+const remarkLesetid: Plugin<RemarkReadingTimeOptions[], Root> = (options) => {
   return (tree, file) => {
     const textOnPage = toString(tree);
-    const estimation = estimate(textOnPage, options);
+    const estimation = estimateRemarkReadingTime(tree, textOnPage, options);
     if (!file.data.astro) throw new Error("Missing astro data");
     file.data.astro.frontmatter ||= {};
 
