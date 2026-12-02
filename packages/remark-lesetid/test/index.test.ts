@@ -45,3 +45,9 @@ it("stores the localized reading time label", async () => {
 
   expect(data.estimation?.text).toBe("1 min de lecture");
 });
+
+it("uses the requested built-in reading time locale", async () => {
+  const { data } = await runRemark("Hej verden!", { dataKey: "estimation", locale: "da-DK" });
+
+  expect(data.estimation?.text).toBe("1 min. læsetid");
+});

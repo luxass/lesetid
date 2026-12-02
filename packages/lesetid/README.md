@@ -46,7 +46,17 @@ readingTimeStream.on("data", (data) => {
 
 ### Localize the reading time label
 
-Pass `formatReadingTime` to set the `text` field of the estimate. The function receives `minutes`, `time` in milliseconds, `words`, and `chars`. Those numbers stay the same.
+Pass `locale` to translate the reading time label in the `text` field. The locale changes the label and its number format, but not the estimate.
+
+```ts
+import { estimate } from "lesetid";
+
+estimate("Hej verden!", { locale: "da-DK" }).text; // "1 min. læsetid"
+```
+
+The built-in labels are Danish (`da`), English (`en`), Finnish (`fi`), French (`fr`), German (`de`), Norwegian Bokmål (`nb` or `no`), Norwegian Nynorsk (`nn`), Spanish (`es`), and Swedish (`sv`). A regional tag such as `fr-CA` uses the French label with Canadian French number formatting. If you omit the locale or pass one that we do not support, the label keeps the English format, such as `"1 min read"`.
+
+Pass `formatReadingTime` to supply your own label. This function takes precedence over `locale`. It receives `minutes`, `time` in milliseconds, `words`, and `chars`.
 
 ```ts
 import { estimate } from "lesetid";
@@ -58,9 +68,7 @@ const { text } = estimate("Bonjour tout le monde !", {
 // text: "1 min de lecture"
 ```
 
-The function also runs for empty input. If you omit it, the label keeps the English format, such as `"1 min read"`.
-
-The Remark and Sätteri plugins accept the same option. If you configure the main `remark-lesetid` entry point, also pass `dataKey: "estimation"`. The stream returns only counts, so it does not format a label.
+Both options also apply to empty input. The Remark and Sätteri plugins accept both options. If you configure the main `remark-lesetid` entry point, also pass `dataKey: "estimation"`. The stream returns only counts, so it does not format a label.
 
 ## 🙌 Acknowledgements
 

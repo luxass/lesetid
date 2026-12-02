@@ -18,9 +18,15 @@ export interface Options {
 
   /**
    * Formats the reading time label from the numeric estimate, even for empty text.
-   * @default "<minutes> min read"
+   * Takes precedence over `locale`.
    */
   formatReadingTime?: (estimation: Readonly<Omit<Estimation, "text">>) => string;
+
+  /**
+   * Language tag for the built-in reading time label, such as "da-DK".
+   * Missing, unsupported, or invalid tags keep the default English label.
+   */
+  locale?: string;
 }
 
 export interface CountResult {
