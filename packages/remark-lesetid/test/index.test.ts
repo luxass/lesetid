@@ -101,6 +101,19 @@ it.each([
   expect(enabled.estimation?.time).toBe(baseline.estimation!.time + imageTime);
 });
 
+it("adds the reading time breakdown when requested", async () => {
+  const { data } = await runRemark("Hello world!\n\n![](/photo.png)", {
+    includeImages: true,
+    includeBreakdown: true,
+  });
+
+  expect(data.estimation?.breakdown).toEqual({
+    textTime: 600,
+    imageTime: 12_000,
+    imageCount: 1,
+  });
+});
+
 it("includes image time in the Remark Astro frontmatter", async () => {
   const value = "![Inline](/image.png)";
   const { data: baseline } = await remark()

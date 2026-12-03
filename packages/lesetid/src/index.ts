@@ -1,11 +1,25 @@
 import { estimateImageReadingSeconds } from "./image-reading-time";
 import { formatLocalizedReadingTime } from "./reading-time-locales";
-import type { CountResult, Estimation, Options, WordFN } from "./types";
+import type {
+  CountResult,
+  Estimation,
+  EstimationWithBreakdown,
+  Options,
+  ReadingTimeBreakdown,
+  WordFN,
+} from "./types";
 import { CJK_CODE_RANGES, isAnsi, isCJK, isPunctuation, PUNCTATION_CODE_RANGES } from "./utils";
 
 export { CJK_CODE_RANGES, isAnsi, isCJK, isPunctuation, PUNCTATION_CODE_RANGES };
 
-export type { CountResult, Estimation, Options, WordFN };
+export type {
+  CountResult,
+  Estimation,
+  EstimationWithBreakdown,
+  Options,
+  ReadingTimeBreakdown,
+  WordFN,
+};
 
 export const DEFAULT_OPTIONS = {
   wordsPerMinute: 200,
@@ -73,21 +87,33 @@ function isPunctuationOrWord(char: string = "", isWordFn: WordFN): boolean {
  * @param {Options} [options] - the options to use.
  * @returns {Estimation} the estimation result.
  */
+export function estimate(
+  text: string | undefined,
+  options: Options & { includeBreakdown: true },
+): EstimationWithBreakdown;
+export function estimate(text?: string, options?: Options): Estimation;
 export function estimate(text?: string, options: Options = DEFAULT_OPTIONS): Estimation {
-  const { words, chars } = count(text);
+  const { words, chars } = count(text, options);
   const {
     wordsPerMinute = 200,
     charsPerMinute = 500,
     formatReadingTime,
     locale,
     imageCount = 0,
+    includeBreakdown = false,
   } = options;
   const textMinutes =
     (text?.length ?? 0) === 0 ? 0 : chars / charsPerMinute + words / wordsPerMinute;
-  const totalMinutes = textMinutes + estimateImageReadingSeconds(imageCount) / 60;
-  const time = Math.round(totalMinutes * 60 * 1000);
+  const imageSeconds = estimateImageReadingSeconds(imageCount);
+  const textTime = Math.round(textMinutes * 60 * 1000);
+  const imageTime = imageSeconds * 1000;
+  const time = textTime + imageTime;
+  const totalMinutes = textMinutes + imageSeconds / 60;
   const minutes = Math.ceil(Number(totalMinutes.toFixed(2)));
-  const estimation = { minutes, time, words, chars };
+  const estimation: Omit<Estimation, "text"> = { minutes, time, words, chars };
+  if (includeBreakdown) {
+    estimation.breakdown = { textTime, imageTime, imageCount };
+  }
 
   return {
     ...estimation,

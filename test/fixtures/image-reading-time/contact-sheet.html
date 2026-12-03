@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Image contact sheet</title>
+    <style>
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 1rem;
+      }
+      img {
+        display: block;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <main aria-label="Eleven-image contact sheet">
+      <img src="earthrise.svg" alt="Earthrise, first print" />
+      <img src="full-moon.svg" alt="Full Moon, first print" />
+      <img src="sunrise-ridge.svg" alt="Sunrise ridge, first print" />
+      <img src="quiet-lake.svg" alt="Quiet lake, first print" />
+      <img src="estimate-example.svg" alt="Reading time code example, first print" />
+      <img src="earthrise.svg" alt="Earthrise, second print" />
+      <img src="full-moon.svg" alt="Full Moon, second print" />
+      <img src="sunrise-ridge.svg" alt="Sunrise ridge, second print" />
+      <img src="quiet-lake.svg" alt="Quiet lake, second print" />
+      <img src="estimate-example.svg" alt="Reading time code example, second print" />
+      <img src="earthrise.svg" alt="Earthrise, third print" loading="lazy" />
+    </main>
+    <footer><a href="IMAGE-CREDITS.md">Image credits and licenses</a></footer>
+  </body>
+</html>

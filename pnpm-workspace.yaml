@@ -41,6 +41,9 @@ catalogs:
     volapyk: 2.2.0
 
   lesetid:
+    # lesetid/html accepts parse5 7 or 8 as an optional peer. Develop against 7, the
+    # oldest supported major, because CommonJS needs it before Node 22.12.
+    parse5: 7.3.0
     "hastscript": 9.0.3
     "mdast-util-to-string": 4.0.0
     "unist-util-visit": 5.2.0

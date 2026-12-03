@@ -1,10 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { createVolapyk } from "volapyk";
 
-import { count, estimate } from "../src";
+import { count, estimate, isAnsi } from "../src";
 import { CJK_CHARACTERS } from "./shared";
 
 describe("estimate", () => {
+  it("uses the custom isWord predicate to split words before estimating", () => {
+    const text = "one—two";
+    const options = { isWord: (char?: string) => char === "—" || isAnsi(char) };
+
+    expect(estimate(text)).toMatchObject({ words: 1, time: 300 });
+    expect(count(text, options)).toMatchObject({ words: 2 });
+    expect(estimate(text, options)).toMatchObject({ words: 2, time: 600 });
+  });
+
   it("keeps the default English reading time label", () => {
     expect(estimate().text).toBe("0 min read");
     expect(estimate("Hello world!").text).toBe("1 min read");

@@ -18,7 +18,13 @@ export interface Options {
   imageCount?: number;
 
   /**
-   * A function that determines if a character is a word.
+   * Adds text time, image time, and the number of images to the estimate.
+   * @default false
+   */
+  includeBreakdown?: boolean;
+
+  /**
+   * Returns true for characters that separate words. Defaults to spaces, tabs, LF, and CR.
    */
   isWord?: WordFN;
 
@@ -66,6 +72,24 @@ export interface Estimation {
    * @example "1 min read"
    */
   text: string;
+
+  /** Available when `includeBreakdown` is true. */
+  breakdown?: ReadingTimeBreakdown;
+}
+
+/** Separates reading time for text from viewing time for images. */
+export interface ReadingTimeBreakdown {
+  /** The time spent reading the text, in milliseconds. */
+  readonly textTime: number;
+  /** The time spent looking at images, in milliseconds. */
+  readonly imageTime: number;
+  /** The number of images included in the estimate. */
+  readonly imageCount: number;
+}
+
+/** An estimate that includes the text and image time breakdown. */
+export interface EstimationWithBreakdown extends Estimation {
+  breakdown: ReadingTimeBreakdown;
 }
 
 export type WordFN = (char?: string) => boolean;

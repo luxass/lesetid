@@ -39,6 +39,10 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
     },
+    "./html": {
+      "import": "./dist/html.mjs",
+      "require": "./dist/html.cjs"
+    },
     "./stream": {
       "import": "./dist/stream.mjs",
       "require": "./dist/stream.cjs"
@@ -65,10 +69,19 @@
     "oxfmt": "catalog:dev",
     "oxlint": "catalog:dev",
     "oxlint-tsgolint": "catalog:dev",
+    "parse5": "catalog:lesetid",
     "publint": "catalog:dev",
     "tsdown": "catalog:dev",
     "typescript": "catalog:dev",
     "volapyk": "catalog:monorepo"
+  },
+  "peerDependencies": {
+    "parse5": "^7.3.0 || ^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "parse5": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=22"
