@@ -82,6 +82,18 @@ it("counts Markdown images in MDX but not JSX image elements", async () => {
   expect(data.estimation?.time).toBe(12_000);
 });
 
+it("adds the reading time breakdown when requested", async () => {
+  const { data } = await markdownToHtml("Hello world!\n\n![](/photo.png)", {
+    mdastPlugins: [satteriLesetid({ includeImages: true, includeBreakdown: true })],
+  });
+
+  expect(data.estimation?.breakdown).toEqual({
+    textTime: 600,
+    imageTime: 12_000,
+    imageCount: 1,
+  });
+});
+
 it("keeps image counts separate when reusing one plugin", async () => {
   const options = { mdastPlugins: [satteriLesetid({ includeImages: true })] };
   const first = await markdownToHtml("![](/photo.png)\n\n![](/photo.png)", options);
