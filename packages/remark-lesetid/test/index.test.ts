@@ -55,6 +55,16 @@ it("uses the requested built-in reading time locale", async () => {
   expect(data.estimation?.text).toBe("1 min. læsetid");
 });
 
+it("defaults the data key when other options are passed", async () => {
+  const { data } = await runRemark("Hello world!", { wordsPerMinute: 100 });
+
+  expect(data.estimation).toMatchObject({ words: 2 });
+});
+
+it("rejects an empty data key", () => {
+  expect(() => remark().use(remarkLesetid, { dataKey: "" }).freeze()).toThrow("Missing dataKey");
+});
+
 const markdownWithImages = [
   "![Inline](/image.png)",
   "![Full][photo] ![photo][] ![photo]",

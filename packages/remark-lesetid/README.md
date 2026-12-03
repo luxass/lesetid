@@ -10,6 +10,13 @@ npm install remark-lesetid
 import remarkLesetid from "remark-lesetid";
 ```
 
+The plugin accepts the [lesetid options](https://github.com/luxass/lesetid/tree/main/packages/lesetid), such as `wordsPerMinute` and `locale`, and:
+
+| Option          | Default        | Description                                                       |
+| --------------- | -------------- | ----------------------------------------------------------------- |
+| `dataKey`       | `"estimation"` | The key in `file.data` that receives the estimation.              |
+| `includeImages` | `false`        | Add viewing time for Markdown images, including image references. |
+
 ### Include image viewing time
 
 Pass `includeImages: true` to add viewing time for Markdown images. The default is off. This works with inline and reference-style images, including repeated uses of the same image. It does not count raw HTML or JSX images.
