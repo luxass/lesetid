@@ -95,7 +95,15 @@ The Remark and Sätteri plugins accept this option too. A custom `formatReadingT
 
 ### Estimate reading time from HTML
 
-Import `estimateHtml` from `lesetid/html` when you have an HTML string. It parses the markup and counts `<img>` elements, including the image inside a `<picture>`. A `<source>` does not count as another image. The parser does not fetch files, run scripts, or apply CSS.
+Import `estimateHtml` from `lesetid/html` when you have an HTML string. This entry point uses [parse5](https://github.com/inikulin/parse5), version 7 or 8, as an optional peer dependency, so install it next to lesetid:
+
+```sh
+npm install lesetid parse5
+```
+
+The main `lesetid` entry point does not need parse5. If you load `lesetid/html` through `require()` on Node.js older than 22.12, use parse5 7, because parse5 8 is published only as an ES module.
+
+It parses the markup and counts `<img>` elements, including the image inside a `<picture>`. A `<source>` does not count as another image. The parser does not fetch files, run scripts, or apply CSS.
 
 ```ts
 import { estimateHtml } from "lesetid/html";
@@ -107,7 +115,7 @@ const result = estimateHtml('<p>Hello world!</p><img src="photo.jpg" alt="A lake
 // result.breakdown: { textTime: 600, imageTime: 12000, imageCount: 1 }
 ```
 
-Pass `includeImages: false` to count only the text. Image alt text does not count as article text. The adapter skips scripts, styles, templates, frames, and elements with the HTML `hidden` or `inert` attribute. It does not infer whether CSS hides an element. The plain-text `estimate()` function still does not parse markup.
+Pass `includeImages: false` to count only the text. Image alt text does not count as article text. The adapter skips scripts, styles, templates, frames, and elements with the HTML `hidden` or `inert` attribute. This includes `hidden="until-found"`, because the reader does not see that content until they search for it. The adapter does not infer whether CSS hides an element. Block elements and form controls such as `<p>`, `<li>`, `<button>`, and `<option>` separate words, while inline elements such as `<em>` and `<span>` do not. The plain-text `estimate()` function still does not parse markup.
 
 ## 🙌 Acknowledgements
 

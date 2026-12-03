@@ -13,6 +13,16 @@ it("decodes HTML entities and keeps inline text together while separating blocks
   expect(estimateHtml(markup)).toEqual(estimate("reading time one two three four"));
 });
 
+it("separates the text of adjacent form controls", () => {
+  const markup = [
+    "<button>Save</button><button>Cancel</button>",
+    "<label>Name</label><textarea>Draft</textarea>",
+    "<select><optgroup label='Group'><option>one</option><option>two</option></optgroup></select>",
+  ].join("");
+
+  expect(estimateHtml(markup)).toEqual(estimate("Save Cancel Name Draft one two"));
+});
+
 it("uses the parsed tree even when optional closing tags are omitted", () => {
   const markup = "<ul><li>one<li><b>two</b></ul><table><tr><td>three<td>four</table>";
 
