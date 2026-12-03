@@ -57,7 +57,7 @@ it.each([
   {
     file: "moon-notes.md",
     imageTime: 33_000,
-    assets: ["earthrise.jpg", "full-moon.jpg", "estimate-example.svg"],
+    assets: ["earthrise.svg", "full-moon.svg", "estimate-example.svg"],
   },
 ])("renders the images in $file and adds $imageTime ms", async ({ file, imageTime, assets }) => {
   const fixture = new URL(`../../../test/fixtures/image-reading-time/${file}`, import.meta.url);
