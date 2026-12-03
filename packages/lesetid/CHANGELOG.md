@@ -1,5 +1,23 @@
 # lesetid
 
+## 3.1.0
+
+### Minor Changes
+
+- [#365](https://github.com/luxass/lesetid/pull/365) [`5da49b0`](https://github.com/luxass/lesetid/commit/5da49b06bc46e6abd131f5d39a0a42c4cf5d4026) Thanks [@luxass-devbox](https://github.com/apps/luxass-devbox)! - Add a `locale` option for built-in reading time labels. A custom `formatReadingTime` callback still takes precedence.
+
+- [#370](https://github.com/luxass/lesetid/pull/370) [`c27f51e`](https://github.com/luxass/lesetid/commit/c27f51ea0a24eeb29a1b2bef0c95829b6ae32c3e) Thanks [@luxass-devbox](https://github.com/apps/luxass-devbox)! - Add `estimateHtml()` in the new `lesetid/html` entry point. It parses an HTML string, counts `<img>` elements, and skips hidden content and non-reading elements. Install `parse5` 7 or 8 to use it. It is an optional peer dependency, so the main entry point stays free of runtime dependencies.
+
+  Add an `includeBreakdown` option that reports text time, image time, and the image count separately. It works with `estimate()`, `estimateHtml()`, and the Remark and Sätteri plugins.
+
+- [#369](https://github.com/luxass/lesetid/pull/369) [`cc1ba63`](https://github.com/luxass/lesetid/commit/cc1ba63c631c7f7d6cbd5e27b180eb08471e7114) Thanks [@luxass-devbox](https://github.com/apps/luxass-devbox)! - Add opt-in image viewing time to the core estimate and automatic Markdown image counting to the Remark and Sätteri plugins.
+
+- [#364](https://github.com/luxass/lesetid/pull/364) [`6cb21b2`](https://github.com/luxass/lesetid/commit/6cb21b27a3404130296492678c6999973fc674fc) Thanks [@luxass-devbox](https://github.com/apps/luxass-devbox)! - Add a `formatReadingTime` option to customize the reading time label without changing the numeric estimate.
+
+### Patch Changes
+
+- [#370](https://github.com/luxass/lesetid/pull/370) [`c27f51e`](https://github.com/luxass/lesetid/commit/c27f51ea0a24eeb29a1b2bef0c95829b6ae32c3e) Thanks [@luxass-devbox](https://github.com/apps/luxass-devbox)! - Apply a custom `isWord` predicate in `estimate()`. Before, only `count()` used it, so `estimate()` could report a different word count than `count()` for the same options.
+
 ## 3.0.0
 
 ### Major Changes
