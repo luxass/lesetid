@@ -63,19 +63,25 @@
     "fmt": "oxfmt -c ../../oxfmt.config.ts .",
     "fmt:check": "oxfmt -c ../../oxfmt.config.ts --check ."
   },
-  "dependencies": {
-    "parse5": "catalog:lesetid"
-  },
   "devDependencies": {
     "@lesetid/tsconfig": "workspace:*",
     "@types/node": "catalog:types",
     "oxfmt": "catalog:dev",
     "oxlint": "catalog:dev",
     "oxlint-tsgolint": "catalog:dev",
+    "parse5": "catalog:lesetid",
     "publint": "catalog:dev",
     "tsdown": "catalog:dev",
     "typescript": "catalog:dev",
     "volapyk": "catalog:monorepo"
+  },
+  "peerDependencies": {
+    "parse5": "^7.3.0 || ^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "parse5": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=22"

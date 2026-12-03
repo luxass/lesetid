@@ -477,10 +477,6 @@ importers:
         version: 6.0.3
 
   packages/lesetid:
-    dependencies:
-      parse5:
-        specifier: catalog:lesetid
-        version: 7.3.0
     devDependencies:
       '@lesetid/tsconfig':
         specifier: workspace:*
@@ -497,6 +493,9 @@ importers:
       oxlint-tsgolint:
         specifier: catalog:dev
         version: 7.0.2008
+      parse5:
+        specifier: catalog:lesetid
+        version: 7.3.0
       publint:
         specifier: catalog:dev
         version: 0.3.25
