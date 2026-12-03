@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <title>Full Moon</title>
+  <rect width="480" height="270" fill="#05070d"/>
+  <circle cx="240" cy="135" r="104" fill="#d9d6cc"/>
+  <g fill="#a9a59a">
+    <ellipse cx="200" cy="100" rx="34" ry="24"/>
+    <ellipse cx="270" cy="120" rx="22" ry="30"/>
+    <ellipse cx="226" cy="176" rx="40" ry="18"/>
+  </g>
+  <g fill="none" stroke="#bdb9ae" stroke-width="3">
+    <circle cx="292" cy="190" r="10"/>
+    <circle cx="176" cy="150" r="7"/>
+    <circle cx="300" cy="78" r="6"/>
+  </g>
+</svg>

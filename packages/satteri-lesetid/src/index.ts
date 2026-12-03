@@ -1,10 +1,11 @@
 import type { Estimation, Options as LesetidOptions } from "lesetid";
 import { estimate } from "lesetid";
-import type { MdastPluginDefinition } from "satteri";
+import type { MdastPluginDefinition, MdastTarget } from "satteri";
 
 export type { Estimation };
 
-export interface Options extends LesetidOptions {
+/** Configures the estimate for each document parsed by Sätteri. */
+export interface Options extends Omit<LesetidOptions, "imageCount"> {
   /**
    * The key that receives the estimation. When Astro renders the document, the
    * key is set in the page frontmatter. Otherwise it is set in the `data` of the
@@ -13,6 +14,29 @@ export interface Options extends LesetidOptions {
    * @default "estimation"
    */
   dataKey?: string;
+
+  /**
+   * Adds reading time for Markdown images, including image references.
+   * @default false
+   */
+  includeImages?: boolean;
+}
+
+function countMarkdownImages(root: Readonly<MdastTarget>): number {
+  const pending: Readonly<MdastTarget>[] = [root];
+  let imageCount = 0;
+
+  for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
+    if (node.type === "image" || node.type === "imageReference") {
+      imageCount++;
+    } else if ("children" in node && node.children !== undefined) {
+      for (const child of node.children) {
+        pending.push(child);
+      }
+    }
+  }
+
+  return imageCount;
 }
 
 /**
@@ -46,7 +70,7 @@ function getAstroFrontmatter(data: Record<string, unknown>): Record<string, unkn
  * @returns {MdastPluginDefinition} the plugin to add to `mdastPlugins`.
  */
 export function satteriLesetid(options: Options = {}): MdastPluginDefinition {
-  const { dataKey = "estimation", ...estimateOptions } = options;
+  const { dataKey = "estimation", includeImages = false, ...estimateOptions } = options;
   if (!dataKey) {
     throw new Error("satteri-lesetid: `dataKey` must not be empty");
   }
@@ -54,7 +78,8 @@ export function satteriLesetid(options: Options = {}): MdastPluginDefinition {
   return {
     name: "satteri-lesetid",
     after(root, ctx) {
-      const estimation = estimate(ctx.textContent(root), estimateOptions);
+      const imageCount = includeImages ? countMarkdownImages(root) : 0;
+      const estimation = estimate(ctx.textContent(root), { ...estimateOptions, imageCount });
 
       const frontmatter = getAstroFrontmatter(ctx.data);
       if (frontmatter) {

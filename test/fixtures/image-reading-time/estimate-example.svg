@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" role="img" aria-labelledby="title description">
+  <title id="title">Estimate reading time for text and two images</title>
+  <desc id="description">The example calls estimate with Hello world and an image count of two. It returns 23,600 milliseconds.</desc>
+  <rect width="720" height="280" rx="24" fill="#141c2c"/>
+  <path d="M0 56h720" stroke="#34445e"/>
+  <rect x="28" y="17" width="26" height="24" rx="6" fill="#ffd580"/>
+  <text x="41" y="34" fill="#141c2c" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">TS</text>
+  <text x="68" y="35" fill="#dbe8ff" font-family="monospace" font-size="16">reading-time.ts</text>
+  <g fill="#dbe8ff" font-family="monospace" font-size="20">
+    <text x="34" y="103"><tspan fill="#f2a6d9">const</tspan> readingTime = <tspan fill="#8acdf1">estimate</tspan>(<tspan fill="#b8e3ae">"Hello world!"</tspan>, {</text>
+    <text x="58" y="137">imageCount: <tspan fill="#ffd580">2</tspan>,</text>
+    <text x="34" y="171">});</text>
+  </g>
+  <rect x="28" y="201" width="664" height="49" rx="9" fill="#263753"/>
+  <text x="46" y="232" fill="#dbe8ff" font-family="monospace" font-size="19">readingTime.time; <tspan fill="#b8e3ae">// 23_600 ms</tspan></text>
+</svg>

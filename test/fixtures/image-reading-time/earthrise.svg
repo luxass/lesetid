@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <title>Earth rising over the Moon</title>
+  <rect width="480" height="270" fill="#05070d"/>
+  <circle cx="300" cy="92" r="46" fill="#2f6fb3"/>
+  <path d="M268 70c18-8 34 4 30 18s-24 12-30 26-18 4-20-10 8-28 20-34Z" fill="#e9f1f7" opacity=".85"/>
+  <path d="M320 104c10-4 20 2 18 10s-14 10-20 4-6-12 2-14Z" fill="#5d8f4e"/>
+  <path d="M0 270V196c90-26 190-34 280-26s150 14 200 4v96Z" fill="#8a8a86"/>
+  <path d="M40 220c20-6 44-4 52 4M196 214c26-8 50-4 60 6M360 222c14-6 34-4 42 2" stroke="#6e6e6a" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg>

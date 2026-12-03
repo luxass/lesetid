@@ -12,6 +12,12 @@ export interface Options {
   charsPerMinute?: number;
 
   /**
+   * The number of images to include in `estimate()`. Must be a non-negative safe integer.
+   * @default 0
+   */
+  imageCount?: number;
+
+  /**
    * A function that determines if a character is a word.
    */
   isWord?: WordFN;
@@ -36,12 +42,12 @@ export interface CountResult {
 
 export interface Estimation {
   /**
-   * The estimated time to read the text.
+   * The displayed reading time in whole minutes, including any image time.
    */
   minutes: number;
 
   /**
-   * The estimated time to read the text in milliseconds.
+   * The estimated reading time in milliseconds, including any image time.
    */
   time: number;
 

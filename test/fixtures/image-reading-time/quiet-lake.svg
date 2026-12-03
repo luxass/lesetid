@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <title>Quiet Lake</title>
+  <rect width="480" height="270" fill="#d5ecf2"/>
+  <path d="M0 140 104 71l100 66 137-85 139 93v45H0Z" fill="#7ba19f"/>
+  <path d="M0 157c110 9 170-9 254-7s160 18 226 3v117H0Z" fill="#477f9b"/>
+  <path d="M65 190h115m105 23h104M122 238h129" stroke="#b6dce5" stroke-width="5" stroke-linecap="round"/>
+</svg>
