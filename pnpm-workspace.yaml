@@ -28,7 +28,7 @@ catalogs:
     typescript: 6.0.3
 
   types:
-    "@types/node": 26.6.7
+    "@types/node": 26.6.11
 
   testing:
     vitest: 5.1.2
@@ -86,7 +86,7 @@ catalogs:
     "remark-html": 16.0.1
     "remark": 15.0.1
     "@tailwindcss/postcss": 4.3.5
-    "@types/react": 19.3.1
+    "@types/react": 19.3.3
     "@types/react-dom": 19.3.0
     "postcss": 8.5.33
     "tailwindcss": 4.3.5
