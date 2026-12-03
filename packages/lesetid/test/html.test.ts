@@ -108,7 +108,7 @@ it("does not evaluate inline CSS", () => {
 it.each([
   {
     file: "moon-notes.html",
-    text: "Two views of the Moon Earthrise by Bill Anders / NASA. Full Moon by Gregory H. Revera. Here is the TypeScript example. See the image credits and licenses.",
+    text: "Two views of the Moon Earthrise, drawn for this fixture. Full Moon, drawn for this fixture. Here is the TypeScript example. See the image credits and licenses.",
     imageCount: 3,
     imageTime: 33_000,
   },
