@@ -18,7 +18,7 @@ catalogs:
   dev:
     oxfmt: 0.79.0
     oxlint: 1.94.0
-    oxlint-tsgolint: 7.0.2008
+    oxlint-tsgolint: 7.0.2009
     publint: 0.3.25
     tsdown: 0.23.7
     typescript: 7.0.2
@@ -36,7 +36,7 @@ catalogs:
 
   monorepo:
     "@changesets/changelog-github": 1.0.1
-    "@changesets/cli": 3.0.3
+    "@changesets/cli": 3.1.0
     turbo: 2.11.13
     volapyk: 2.2.0
 
@@ -77,7 +77,7 @@ catalogs:
     "@astrojs/rss": 4.0.19
     "@astrojs/sitemap": 3.7.6
     "@astrojs/cloudflare": 14.4.9
-    wrangler: 4.168.0
+    wrangler: 4.169.0
 
   example:
     "classnames": 2.5.1
@@ -91,5 +91,5 @@ catalogs:
     "@tailwindcss/postcss": 4.3.5
     "@types/react": 19.3.3
     "@types/react-dom": 19.3.0
-    "postcss": 8.5.33
+    "postcss": 8.5.34
     "tailwindcss": 4.3.5
