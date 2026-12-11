@@ -18,9 +18,9 @@ catalogs:
   dev:
     oxfmt: 0.79.0
     oxlint: 1.94.0
-    oxlint-tsgolint: 7.0.2008
+    oxlint-tsgolint: 7.0.2009
     publint: 0.3.25
-    tsdown: 0.23.7
+    tsdown: 0.23.8
     typescript: 7.0.2
 
   framework:
@@ -36,7 +36,7 @@ catalogs:
 
   monorepo:
     "@changesets/changelog-github": 1.0.1
-    "@changesets/cli": 3.0.3
+    "@changesets/cli": 3.1.0
     turbo: 2.11.13
     volapyk: 2.2.0
 
@@ -65,25 +65,25 @@ catalogs:
   www:
     "@iconify-json/logos": 1.2.21
     "@iconify-json/ph": 1.2.2
-    "astro": 7.4.13
+    "astro": 7.4.14
     unplugin-icons: 24.0.0
     "zod": 4.6.7
     "@astrojs/check": 0.9.12
-    "@unocss/astro": 66.13.0
-    "@unocss/reset": 66.13.0
-    "unocss": 66.13.0
+    "@unocss/astro": 66.13.1
+    "@unocss/reset": 66.13.1
+    "unocss": 66.13.1
     "@astrojs/mdx": 8.1.6
     "@astrojs/markdown-satteri": 0.4.10
-    "@astrojs/rss": 4.0.19
-    "@astrojs/sitemap": 3.7.6
-    "@astrojs/cloudflare": 14.4.9
-    wrangler: 4.168.0
+    "@astrojs/rss": 4.0.20
+    "@astrojs/sitemap": 3.7.7
+    "@astrojs/cloudflare": 14.4.10
+    wrangler: 4.171.0
 
   example:
     "classnames": 2.5.1
     "date-fns": 4.4.0
     "gray-matter": 4.0.3
-    "next": 16.4.6
+    "next": 16.5.0
     "react": 19.3.1
     "react-dom": 19.3.1
     "remark-html": 16.0.1
@@ -91,5 +91,5 @@ catalogs:
     "@tailwindcss/postcss": 4.3.5
     "@types/react": 19.3.3
     "@types/react-dom": 19.3.0
-    "postcss": 8.5.33
+    "postcss": 8.5.34
     "tailwindcss": 4.3.5
